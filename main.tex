@@ -1,0 +1,245 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{sourcesanspro}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\usepackage{pagecolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+
+\pagecolor{black}
+
+% Colores de cada página
+\definecolor{prod}{HTML}{e20234}
+\definecolor{relat}{HTML}{023da5}
+\definecolor{fact}{HTML}{099ce0}
+\definecolor{inst}{HTML}{51b679}
+
+% Márgenes
+\newcommand{\bordepagina}[1]{
+    \AddToShipoutPictureBG*{
+        \begin{tikzpicture}[remember picture,overlay]
+        % Margen superior
+        \fill[#1] (current page.north west) rectangle ([yshift=-1.3cm]current page.north east);
+        % Margen inferior
+        \fill[#1] (current page.south west) rectangle ([yshift=1.3cm]current page.south east);
+        % Margen izquierdo
+        \fill[#1] (current page.north west) rectangle ([xshift=1.3cm]current page.south west);
+        % Margen derecho
+        \fill[#1] (current page.north east) rectangle ([xshift=-1.3cm]current page.south east);
+        \end{tikzpicture}
+    }
+}
+
+% Títulos y subtítulos
+\newtcolorbox{titulo}[1]{
+    colback=#1,
+    colframe=black,
+    sharp corners,
+    boxrule=0pt,
+    width=7.5cm
+}
+
+\newtcolorbox{subtitulo}[1]{
+    colback=black,
+    colframe=#1,
+    sharp corners,
+    boxrule=3pt,
+    width=\textwidth
+}
+
+% Títulos de sección
+\newtcolorbox{seccioncolor}[1]{
+    colback=#1,
+    colframe=#1,
+    sharp corners,
+    boxrule=0pt,
+    width=11cm
+}
+
+% Cajas de instrucción y fórmulas
+\newtcolorbox{instructionbox}[2]{
+    colback=black,
+    colframe=#2,
+    colbacktitle=#2,
+    coltitle=white,
+    title=\Large\textbf{#1},
+    fonttitle=\bfseries,
+    sharp corners,
+    boxrule=3pt,
+    enhanced,
+    width=\textwidth
+}
+
+\pagestyle{empty}
+
+% >>> Inicio del documento <<<
+
+\begin{document}
+\color{white}
+
+% ------ Productividad y tiempo de respuesta ------
+\bordepagina{prod}
+
+\begin{flushleft}
+    \begin{titulo}{prod}
+        \Huge \textbf{\textcolor{white}{Formulario}}
+    \end{titulo}
+
+    \vspace{-14pt}
+
+    \begin{subtitulo}{prod}
+        \Large \textbf{\textcolor{white}{Prestaciones --- Capítulo 1}}
+    \end{subtitulo}
+\end{flushleft}
+
+\vspace{0.5cm}
+
+\begin{seccioncolor}{prod}
+    \centering
+    \Large \textbf{\textcolor{white}{Productividad y tiempo de respuesta}}
+\end{seccioncolor}
+
+\vspace{0.5cm}
+
+\renewcommand{\arraystretch}{8.5}
+{
+    \arrayrulecolor{white}
+    \begin{tabular}{|>{\columncolor{prod}\centering\arraybackslash}m{3.2cm}|>{\centering\arraybackslash}m{13.3cm}|}
+        \hline
+        \rowcolor{prod}
+        \textbf{} & \Large\textbf{\textcolor{white}{Prestaciones y tiempo de ejecución}} \\ \hline
+        \textbf{\textcolor{white}{Descripción}} & Las prestaciones (rendimiento) de un computador son el inverso de su tiempo de ejecución. Menor tiempo significa mayores prestaciones. \\ \hline
+        \textbf{\textcolor{white}{Fórmula}} & $\displaystyle \text{Prestaciones} = \frac{1}{\text{Tiempo de ejecuci\'{o}n}}$ \\ \hline
+        \textbf{\textcolor{white}{Ejemplo}} & 
+        \begin{minipage}{12.5cm}
+            \vspace{0.2cm}
+            \textbf{Enunciado:} Si el computador A tarda $10$ segundos en ejecutar un programa de modelado, ¿cuáles son sus prestaciones?\\[0.5cm]
+            \textbf{Solución:} $\text{Prestaciones}_A = \frac{1}{10 \text{ s}} = 0.1 \text{ ejecuciones por segundo}$.
+            \vspace{0.2cm}
+        \end{minipage} \\ \hline
+    \end{tabular}
+}
+
+% ------ Prestaciones relativas ------
+\newpage
+\bordepagina{relat}
+
+\begin{seccioncolor}{relat}
+    \centering
+    \Large \textbf{\textcolor{white}{Prestaciones relativas}}
+\end{seccioncolor}
+
+\vspace{0.5cm}
+
+\renewcommand{\arraystretch}{10}
+{
+    \arrayrulecolor{white}
+    \begin{tabular}{|>{\columncolor{relat}\centering\arraybackslash}m{3.2cm}|>{\centering\arraybackslash}m{13.3cm}|}
+        \hline
+        \rowcolor{relat}
+        \textbf{} & \Large\textbf{\textcolor{white}{Comparación de prestaciones relativas}} \\ \hline
+        \textbf{\textcolor{white}{Descripción}} & Si afirmamos que el computador $X$ es $n$ veces más rápido que el computador $Y$, matemáticamente significa que el cociente de sus prestaciones es igual a $n$. \\ \hline
+        \textbf{\textcolor{white}{Fórmula}} & $\displaystyle \frac{\text{Prestaciones}_X}{\text{Prestaciones}_Y} = \frac{\text{Tiempo de ejecuci\'{o}n}_Y}{\text{Tiempo de ejecuci\'{o}n}_X} = n$\\ \hline
+        \textbf{\textcolor{white}{Ejemplo}} & 
+        \begin{minipage}{12.5cm}
+            \vspace{0.2cm}
+            \textbf{Enunciado:} El computador A ejecuta un programa en $10$ segundos y el computador B ejecuta el mismo programa en $15$ segundos. ¿Cuántas veces es más rápido A que B?\\[0.5cm]
+            \textbf{Solución:} $\displaystyle n = \frac{\text{Tiempo de ejecución}_B}{\text{Tiempo de ejecución}_A} = \frac{15\text{ s}}{10\text{ s}} = 1.5$. Por lo tanto, el computador A es $1.5$ veces más rápido que el computador B.
+            \vspace{0.2cm}
+        \end{minipage} \\ \hline
+    \end{tabular}
+}
+
+% ------ Prestaciones de la CPU y sus factores ------
+\newpage
+\bordepagina{fact}
+
+\begin{seccioncolor}{fact}
+    \centering
+    \Large \textbf{\textcolor{white}{Prestaciones de la CPU y sus factores}}
+\end{seccioncolor}
+
+\vspace{0.5cm}
+
+\renewcommand{\arraystretch}{9.5}
+{
+    \arrayrulecolor{white}
+    \begin{tabular}{|>{\columncolor{fact}\centering\arraybackslash}m{3.2cm}|>{\centering\arraybackslash}m{6.4cm}|>{\centering\arraybackslash}m{6.4cm}|}
+        \hline
+        \rowcolor{fact}
+        \textbf{} & \textbf{\textcolor{white}{En función de la duración}} & \textbf{\textcolor{white}{En función de la frecuencia}} \\ \hline
+        \textbf{\textcolor{white}{Descripción}} & Calcula el tiempo total de CPU multiplicando los ciclos de reloj necesarios por la duración de un único ciclo. & Calcula el tiempo de CPU sustituyendo la duración por su inverso: la frecuencia de reloj ($f$). \\ \hline
+        \textbf{\textcolor{white}{Fórmula}} & $\displaystyle \text{Tiempo CPU} = \text{Ciclos CPU} \times \text{Duración ciclo}$ & $\displaystyle \text{Tiempo CPU} = \frac{\text{Ciclos CPU}}{\text{Frecuencia de reloj}}$ \\ \hline
+        \textbf{\textcolor{white}{Ejemplo}} & 
+        \begin{minipage}{5.8cm}
+            \vspace{0.15cm}
+            \textbf{Enunciado:} Un programa requiere $2 \times 10^9$ ciclos de reloj para ejecutarse en una CPU con ciclos de $0.25\text{ ns}$. Halle el tiempo de CPU.\\[0.5cm]
+            \textbf{Solución:} $\text{Tiempo} = (2 \times 10^9) \times (0.25 \times 10^{-9}\text{ s}) = 0.5\text{ s}$.
+            \vspace{0.15cm}
+        \end{minipage} & 
+        \begin{minipage}{5.8cm}
+            \vspace{0.15cm}
+            \textbf{Enunciado:} Un programa requiere $2 \times 10^9$ ciclos de reloj para ejecutarse en un procesador a $4\text{ GHz}$ ($4 \times 10^9\text{ Hz}$). Halle el tiempo de CPU.\\[0.5cm]
+            \textbf{Solución:} $\displaystyle \text{Tiempo} = \frac{2 \times 10^9\text{ ciclos}}{4 \times 10^9\text{ Hz}} = 0.5\text{ s}$.
+            \vspace{0.15cm}
+        \end{minipage} \\ \hline
+    \end{tabular}
+}
+
+% ------ Prestaciones de las instrucciones ------
+\newpage
+\bordepagina{inst}
+
+\begin{seccioncolor}{inst}
+    \centering
+    \Large \textbf{\textcolor{white}{Prestaciones de las instrucciones}}
+\end{seccioncolor}
+
+\vspace{0.3cm}
+
+\begin{instructionbox}{Ciclos de reloj de CPU totales}{inst}
+    \color{white}
+    \textbf{Descripción:} Deducción del número total de ciclos multiplicando la cantidad de instrucciones ejecutadas por el promedio de ciclos por instrucción ($CPI$).\\[0.5cm]
+    \textbf{Fórmula:} $\text{Ciclos de reloj de CPU} = \text{Número de instrucciones} \times \text{CPI}$\\[0.5cm]
+    \textbf{Ejemplo:} Un código consta de $5 \times 10^6$ instrucciones. Si promedia un $CPI = 2.5$, ¿cuántos ciclos tomará?\\[0.5cm]
+    \textbf{Solución:} $\text{Ciclos de reloj} = (5 \times 10^6) \times 2.5 = 12.5 \times 10^6 \text{ ciclos}$.
+\end{instructionbox}
+
+\vspace{0.2cm}
+
+\begin{instructionbox}{La ecuación clásica de las prestaciones de la CPU}{inst}
+    \color{white}
+    \textbf{Descripción:} Relaciona el ámbito del software (instrucciones), la arquitectura ($CPI$) y el hardware (duración del ciclo o frecuencia) para hallar el tiempo de ejecución.\\[0.5cm]
+    \textbf{Fórmulas:} 
+    $$\text{Tiempo de CPU} = \text{Número de instrucciones} \times \text{CPI} \times \text{Tiempo de ciclo}$$
+    $$\text{Tiempo de CPU} = \frac{\text{Número de instrucciones} \times \text{CPI}}{\text{Frecuencia de reloj}}$$\\[0.5cm]
+    \textbf{Ejemplo:} Un programa tiene $3 \times 10^6$ instrucciones, un $CPI = 2.0$ y frecuencia de $2\text{ GHz}$ ($2 \times 10^9\text{ Hz}$). Calcule el tiempo.\\[0.5cm]
+    \textbf{Solución:} $\displaystyle \text{Tiempo de CPU} = \frac{(3 \times 10^6) \times 2.0}{2 \times 10^9\text{ Hz}} = 0.003\text{ segundos} = 3\text{ ms}$.
+\end{instructionbox}
+
+\vspace{0.2cm}
+
+\begin{instructionbox}{Secuencias de código}{inst}
+    \color{white}
+    \textbf{Descripción:} Si un programa tiene diferentes tipos o clases de instrucciones ($i$) y cada clase tiene su propio $CPI_i$ específico, los ciclos totales se calculan con una sumatoria.\\[0.5cm]
+    \textbf{Fórmula:} $\displaystyle \text{Ciclos de reloj de la CPU} = \sum_{i=1}^{n} (\text{CPI}_i \times \text{C}_i)$\\[0.5cm]
+    \textbf{Ejemplo:} Un código ejecuta 200 instrucciones aritméticas ($CPI = 1$) y 100 instrucciones de acceso a memoria ($CPI = 4$). Halle los ciclos.\\[0.5cm]
+    \textbf{Solución:} $\displaystyle \textcolor{white}{\text{Ciclos de reloj} = (200 \times 1) + (100 \times 4) = 200 + 400 = 600 \text{ ciclos}}$.
+\end{instructionbox}
+
+\end{document}
